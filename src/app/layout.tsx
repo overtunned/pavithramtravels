@@ -1,24 +1,85 @@
 import type { Metadata } from "next";
 import { Jost } from "next/font/google";
-import "./globals.scss";
-import Provider from "./Provider";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  business,
+  displayPhone,
+  hasPhone,
+  telLink,
+  whatsappLink
+} from "@/data/business";
+import "./globals.css";
+
 const jost = Jost({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Pavithram Travels- Explore south of Kerala with Us",
+  title: {
+    default: "Pavithram Travels | Kochi to Trivandrum tours by private Traveller",
+    template: "%s | Pavithram Travels"
+  },
   description:
-    "Discover unforgettable travel experiences with Pavithram Travels. We specialize in creating memorable journeys tailored to your preferences. Explore south of Kerala hassle-free with our expertly crafted itineraries and personalized services"
+    "Day trips, multi-day tours and transfers across South Kerala in a private Traveller. Pick a date and we will call you to confirm."
 };
 
 export default function RootLayout({
   children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body className={jost.className}>
-        <Provider>{children}</Provider>
+        <header className="header">
+          <div className="container header__row">
+            <Link href="/home">
+              <Image
+                src="/main-logo-white.svg"
+                alt={business.name}
+                width={180}
+                height={47}
+                priority
+              />
+            </Link>
+            <nav className="nav">
+              <Link href="/home">Home</Link>
+              <Link href="/packages">Packages</Link>
+              <Link href="/contact">Contact</Link>
+              <Link href="/book" className="button button--accent">
+                Book a date
+              </Link>
+            </nav>
+          </div>
+        </header>
+
+        <main>{children}</main>
+
+        <footer className="footer">
+          <div className="container">
+            <p>
+              <strong>{business.name}</strong>
+            </p>
+            <p>{business.serviceArea}</p>
+            {hasPhone && (
+              <p>
+                <a href={telLink}>{displayPhone}</a> ·{" "}
+                <a href={whatsappLink("Hello, I have a question about a trip.")}>
+                  WhatsApp
+                </a>
+              </p>
+            )}
+            <p>
+              © {new Date().getFullYear()} {business.name}
+            </p>
+            <p className="credit">
+              Home page photo:{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Houseboats,_India.jpg">
+                Kerala backwaters by Vyacheslav Argenberg
+              </a>
+              ,{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+              , cropped and darkened.
+            </p>
+          </div>
+        </footer>
       </body>
     </html>
   );

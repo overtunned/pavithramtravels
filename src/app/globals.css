@@ -1,0 +1,243 @@
+:root {
+  --green: #0f4c3a;
+  --green-dark: #0a3327;
+  --accent: #f2b134;
+  --ink: #16241f;
+  --muted: #5d6b66;
+  --sand: #f7f3ea;
+  --line: #e3ddd0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--ink);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: var(--green);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+}
+
+ul,
+ol {
+  padding-left: 1.2rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.narrow {
+  max-width: 720px;
+}
+
+.header {
+  background: var(--green-dark);
+}
+
+.header__row,
+.nav,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header__row {
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav a.button--accent {
+  color: var(--ink);
+}
+
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.button--light {
+  background: #fff;
+  color: var(--green);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.link {
+  font-weight: 600;
+}
+
+.hero {
+  color: #fff;
+  padding: 6rem 0;
+  background:
+    linear-gradient(90deg, rgba(5, 30, 22, 0.7), rgba(5, 30, 22, 0.1)),
+    url("/photos/backwaters.jpg") center / cover no-repeat;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero .button {
+  text-shadow: none;
+}
+
+.credit {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.hero h1 {
+  max-width: 18ch;
+}
+
+.hero p {
+  margin: 1rem 0 2rem;
+  font-size: 1.2rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.cards,
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.card .actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.tag {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 99px;
+  background: var(--sand);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+article .tag {
+  display: table;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.band,
+.footer {
+  background: var(--sand);
+}
+
+.day {
+  margin: 1.75rem 0;
+}
+
+.day h2 {
+  font-size: 1.3rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #b9b3a6;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
