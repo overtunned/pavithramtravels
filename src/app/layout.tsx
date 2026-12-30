@@ -21,7 +21,27 @@ const businessData = {
   url: business.url,
   telephone: `+${business.phone}`,
   image: `${business.url}/photos/share.jpg`,
-  areaServed: business.serviceArea
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: business.base,
+    addressRegion: "Kerala",
+    addressCountry: "IN"
+  },
+  areaServed: Object.values(business.places).flat(),
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    opens: business.hours.opens,
+    closes: business.hours.closes
+  }
 };
 
 export const metadata: Metadata = {
@@ -81,7 +101,9 @@ export default function RootLayout({
             <p>
               <strong>{business.name}</strong>
             </p>
-            <p>{business.serviceArea}</p>
+            <p>
+              Based in {business.base}. {business.serviceArea}.
+            </p>
             <p>
               <Link href="/tempo-traveller-hire">Tempo Traveller hire</Link>
             </p>

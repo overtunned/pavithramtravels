@@ -18,7 +18,7 @@ export default function HomePage() {
         <div className="container">
           <h1>See South Kerala in your own private Traveller</h1>
           <p>Every tourist spot from Kochi to Trivandrum: backwaters, beaches,
-            temples and hills.</p>
+            temples and hills. Based in {business.base}.</p>
           <div className="actions">
             <Link href="/book" className="button button--accent">
               Book a date

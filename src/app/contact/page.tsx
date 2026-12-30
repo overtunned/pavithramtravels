@@ -15,6 +15,7 @@ export default function ContactPage() {
     <section className="container section narrow">
       <h1>Contact us</h1>
       <p className="lead">We cover {business.serviceArea}.</p>
+      <p>Call or message us from {business.hours.label}.</p>
       {hasPhone ? (
         <div className="actions">
           <a href={telLink} className="button">

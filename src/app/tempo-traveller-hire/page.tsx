@@ -3,9 +3,9 @@ import Link from "next/link";
 import { business, displayPhone, telLink } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: "Tempo Traveller hire, Kochi to Trivandrum",
+  title: "Tempo Traveller hire in Chengannur, Kochi to Trivandrum",
   description:
-    "Hire a private Tempo Traveller with driver in South Kerala: airport transfers, family trips, weddings, pilgrimages and tours from Kochi to Trivandrum.",
+    "Hire a private Tempo Traveller with driver from Chengannur: airport transfers, family trips, weddings, pilgrimages and tours from Kochi to Trivandrum.",
   alternates: { canonical: "/tempo-traveller-hire" }
 };
 
@@ -20,10 +20,10 @@ const uses = [
 export default function HirePage() {
   return (
     <article className="container section narrow">
-      <h1>Tempo Traveller hire in South Kerala</h1>
+      <h1>Tempo Traveller hire in Chengannur and South Kerala</h1>
       <p className="lead">
-        A private Traveller with driver, anywhere from Kochi to Trivandrum. Your
-        group gets the whole vehicle.
+        A private Traveller with driver, based in {business.base} and travelling
+        anywhere from Kochi to Trivandrum. Your group gets the whole vehicle.
       </p>
 
       <section className="day">
@@ -33,6 +33,15 @@ export default function HirePage() {
             <li key={use}>{use}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="day">
+        <h2>Places we cover</h2>
+        {Object.entries(business.places).map(([area, places]) => (
+          <p key={area}>
+            <strong>{area}:</strong> {places.join(", ")}
+          </p>
+        ))}
       </section>
 
       <section className="day">
