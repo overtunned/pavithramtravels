@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PackageList from "@/components/PackageList";
 import { business } from "@/data/business";
+
+export const metadata: Metadata = { alternates: { canonical: "/home" } };
 
 const steps = [
   ["Choose a trip", "Pick a package, or tell us your own route."],
@@ -14,7 +17,8 @@ export default function HomePage() {
       <section className="hero">
         <div className="container">
           <h1>See South Kerala in your own private Traveller</h1>
-          <p>{business.tagline}: backwaters, beaches, temples and hills.</p>
+          <p>Every tourist spot from Kochi to Trivandrum: backwaters, beaches,
+            temples and hills.</p>
           <div className="actions">
             <Link href="/book" className="button button--accent">
               Book a date
@@ -28,6 +32,10 @@ export default function HomePage() {
 
       <section className="container section">
         <h2>Trips and itineraries</h2>
+        <p className="lead">
+          Just need the vehicle? See{" "}
+          <Link href="/tempo-traveller-hire">Tempo Traveller hire</Link>.
+        </p>
         <PackageList />
       </section>
 

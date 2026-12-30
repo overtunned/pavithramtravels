@@ -10,7 +10,9 @@ export const business = {
   // How many passengers the Traveller seats.
   maxPassengers: 26,
 
-  serviceArea: "Kochi to Thiruvananthapuram (Trivandrum) and places in between"
+  serviceArea: "South Kerala, from Kochi to Trivandrum",
+
+  url: "https://pavithramtravels.in"
 };
 
 export const hasPhone = /^\d{10,15}$/.test(business.phone);

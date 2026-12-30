@@ -13,7 +13,26 @@ import "./globals.css";
 
 const jost = Jost({ subsets: ["latin"], display: "swap" });
 
+// Tells Google who the business is. The street address is left out on purpose.
+const businessData = {
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: business.name,
+  url: business.url,
+  telephone: `+${business.phone}`,
+  image: `${business.url}/photos/share.jpg`,
+  areaServed: business.serviceArea
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(business.url),
+  openGraph: {
+    type: "website",
+    siteName: business.name,
+    locale: "en_IN",
+    images: [{ url: "/photos/share.jpg", width: 1200, height: 630 }]
+  },
+  twitter: { card: "summary_large_image" },
   title: {
     default: "Pavithram Travels | Kochi to Trivandrum tours by private Traveller",
     template: "%s | Pavithram Travels"
@@ -52,12 +71,20 @@ export default function RootLayout({
 
         <main>{children}</main>
 
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }}
+        />
+
         <footer className="footer">
           <div className="container">
             <p>
               <strong>{business.name}</strong>
             </p>
             <p>{business.serviceArea}</p>
+            <p>
+              <Link href="/tempo-traveller-hire">Tempo Traveller hire</Link>
+            </p>
             {hasPhone && (
               <p>
                 <a href={telLink}>{displayPhone}</a> ·{" "}

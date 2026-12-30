@@ -202,6 +202,20 @@ article .tag {
   margin: 1.5rem 0 0.5rem;
 }
 
+.area {
+  margin-top: 2rem;
+}
+
+.area__title {
+  font-size: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.card h4 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
 .band,
 .footer {
   background: var(--sand);
